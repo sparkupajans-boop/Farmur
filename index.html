@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>TerraVera - Sürdürülebilir Tarım Çözümleri</title>
+    <meta
+      name="description"
+      content="Sürdürülebilir tarım için güvenilir bitki koruma çözümleri. Herbisitler, fungisitler, insektisitler ve daha fazlası."
+    />
+    <meta name="author" content="TerraVera" />
+    <meta
+      name="keywords"
+      content="tarım,bitki koruma,herbisit,fungisit,insektisit,sürdürülebilir tarım,TerraVera"
+    />
+    <meta name="creator" content="TerraVera" />
+    <meta name="publisher" content="TerraVera" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="googlebot"
+      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+    />
+    <link rel="canonical" href="http://localhost:3000" />
+    <meta
+      name="format-detection"
+      content="telephone=no, address=no, email=no"
+    />
+    <meta property="og:title" content="TerraVera - Sürdürülebilir Tarım Çözümleri" />
+    <meta
+      property="og:description"
+      content="Sürdürülebilir tarım için güvenilir bitki koruma çözümleri. Herbisitler, fungisitler, insektisitler ve daha fazlası."
+    />
+    <meta property="og:url" content="http://localhost:3000" />
+    <meta property="og:site_name" content="TerraVera" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:image" content="http://localhost:3000/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="TerraVera - Sürdürülebilir Tarım Çözümleri"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TerraVera - Sürdürülebilir Tarım Çözümleri" />
+    <meta
+      name="twitter:description"
+      content="Sürdürülebilir tarım için güvenilir bitki koruma çözümleri"
+    />
+    <meta name="twitter:image" content="http://localhost:3000/og-image.png" />
+    <meta name="twitter:image:width" content="1200" />
+    <meta name="twitter:image:height" content="630" />
+    <meta
+      name="twitter:image:alt"
+      content="TerraVera - Sürdürülebilir Tarım Çözümleri"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png" />
+    <meta name="next-size-adjust" />
+    <!-- Material Symbols (ikonlar) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS CDN + proje renk eşlemeleri -->
+    <script>
+      tailwind = window.tailwind || {};
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1f8a44",
+              "deep-green": "#0f3b27",
+              "background-light": "#f7fbf8",
+              "background-dark": "#0a0d0a",
+              "text-main": "#0a0d0a",
+              "text-secondary": "#6b7280"
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Next’ten kalan `custom-scrollbar` gibi yardımcı sınıflar için basit görünüm */
+      .custom-scrollbar::-webkit-scrollbar { width: 10px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(31,138,68,0.35);
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body class="__variable_4eb217 bg-background-light dark:bg-background-dark text-text-main antialiased selection:bg-primary selection:text-white font-sans">
+    <div class="fixed inset-0 flex flex-col h-[100dvh] bg-[#0a0d0a] text-white font-sans overflow-hidden">
+      <header class="sticky top-0 z-50 w-full border-b border-[#e7f3ec] bg-white/95 backdrop-blur-sm">
+        <div class="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-6 lg:px-10">
+          <div class="flex items-center gap-8">
+            <a class="flex items-center gap-3 text-deep-green" href="/">
+              <div class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span class="material-symbols-outlined text-3xl">eco</span>
+              </div>
+              <h2 class="text-xl font-bold leading-tight tracking-tight">TerraVera</h2>
+            </a>
+            <nav class="hidden lg:flex items-center gap-8">
+              <a class="text-sm font-semibold text-text-main hover:text-primary" href="/urunler">Ürünler</a>
+              <a class="text-sm font-semibold text-text-main hover:text-primary" href="/ar-ge">Ar-Ge</a>
+              <a class="text-sm font-semibold text-text-main hover:text-primary" href="/surdurulebilirlik">Sürdürülebilirlik</a>
+              <a class="text-sm font-semibold text-text-main hover:text-primary" href="/hakkimizda">Hakkımızda</a>
+            </nav>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center rounded-lg bg-background-light px-3 py-2 border">
+              <span class="material-symbols-outlined text-text-secondary text-[20px]">search</span>
+              <input class="w-32 bg-transparent px-2 text-sm focus:outline-none lg:w-48" placeholder="Ara..." />
+            </div>
+            <button class="flex md:hidden text-deep-green">
+              <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 min-h-0 flex flex-col items-center justify-center p-2 lg:p-12 relative overflow-hidden">
+        <div class="w-full max-w-xl lg:max-w-5xl h-full flex flex-col overflow-hidden bg-[#121713]/60 rounded-[30px] lg:rounded-[60px] border border-white/5 shadow-3xl relative">
+          <div class="flex-1 flex flex-col justify-center p-5 lg:p-16 overflow-y-auto custom-scrollbar">
+            <div class="bg-[#121713] p-8 lg:p-10 rounded-[40px] border border-green-500/10 shadow-2xl w-full mx-auto">
+              <form class="space-y-4 max-w-2xl mx-auto">
+                <h1 class="text-2xl lg:text-5xl font-black text-green-500 italic text-center uppercase mb-4 leading-none">Giriş</h1>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <input
+                    type="tel"
+                    placeholder="TC KİMLİK NO"
+                    class="w-full bg-[#1a2c20] p-4 lg:p-6 rounded-[20px] outline-none font-bold text-sm lg:text-lg border border-white/5 shadow-inner focus:border-green-500 transition-all"
+                    maxLength="11"
+                    required
+                    value=""
+                  />
+                  <input
+                    placeholder="ADINIZ SOYADINIZ"
+                    class="w-full bg-[#1a2c20] p-4 lg:p-6 rounded-[20px] outline-none font-bold text-sm lg:text-lg border border-white/5 shadow-inner focus:border-green-500 transition-all"
+                    required
+                    value=""
+                  />
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <input
+                    type="tel"
+                    placeholder="TELEFON"
+                    class="w-full bg-[#1a2c20] p-4 lg:p-6 rounded-[20px] outline-none font-bold text-sm lg:text-lg border border-white/5 shadow-inner focus:border-green-500 transition-all"
+                    required
+                    value=""
+                  />
+                  <div class="grid grid-cols-2 gap-2">
+                    <select
+                      class="w-full bg-[#1a2c20] p-3 rounded-[15px] outline-none font-bold text-xs lg:text-base border border-white/5 appearance-none shadow-inner"
+                      required
+                    >
+                      <option value="">İL</option>
+                      <option value="Adana">Adana</option>
+                      <option value="Adıyaman">Adıyaman</option>
+                      <option value="Afyonkarahisar">Afyonkarahisar</option>
+                      <option value="Aksaray">Aksaray</option>
+                      <option value="Amasya">Amasya</option>
+                      <option value="Ankara">Ankara</option>
+                      <option value="Antalya">Antalya</option>
+                      <option value="Ardahan">Ardahan</option>
+                      <option value="Artvin">Artvin</option>
+                      <option value="Aydın">Aydın</option>
+                      <option value="Ağrı">Ağrı</option>
+                      <option value="Balıkesir">Balıkesir</option>
+                      <option value="Bartın">Bartın</option>
+                      <option value="Batman">Batman</option>
+                      <option value="Bayburt">Bayburt</option>
+                      <option value="Bilecik">Bilecik</option>
+                      <option value="Bingöl">Bingöl</option>
+                      <option value="Bitlis">Bitlis</option>
+                      <option value="Bolu">Bolu</option>
+                      <option value="Burdur">Burdur</option>
+                      <option value="Bursa">Bursa</option>
+                      <option value="Denizli">Denizli</option>
+                      <option value="Diyarbakır">Diyarbakır</option>
+                      <option value="Düzce">Düzce</option>
+                      <option value="Edirne">Edirne</option>
+                      <option value="Elazığ">Elazığ</option>
+                      <option value="Erzincan">Erzincan</option>
+                      <option value="Erzurum">Erzurum</option>
+                      <option value="Eskişehir">Eskişehir</option>
+                      <option value="Gaziantep">Gaziantep</option>
+                      <option value="Giresun">Giresun</option>
+                      <option value="Gümüşhane">Gümüşhane</option>
+                      <option value="Hakkari">Hakkari</option>
+                      <option value="Hatay">Hatay</option>
+                      <option value="Isparta">Isparta</option>
+                      <option value="Iğdır">Iğdır</option>
+                      <option value="Kahramanmaraş">Kahramanmaraş</option>
+                      <option value="Karabük">Karabük</option>
+                      <option value="Karaman">Karaman</option>
+                      <option value="Kars">Kars</option>
+                      <option value="Kastamonu">Kastamonu</option>
+                      <option value="Kayseri">Kayseri</option>
+                      <option value="Kilis">Kilis</option>
+                      <option value="Kocaeli">Kocaeli</option>
+                      <option value="Konya">Konya</option>
+                      <option value="Kırklareli">Kırklareli</option>
+                      <option value="Kırıkkale">Kırıkkale</option>
+                      <option value="Kırşehir">Kırşehir</option>
+                      <option value="Malatya">Malatya</option>
+                      <option value="Manisa">Manisa</option>
+                      <option value="Mardin">Mardin</option>
+                      <option value="Mersin">Mersin</option>
+                      <option value="Muğla">Muğla</option>
+                      <option value="Muş">Muş</option>
+                      <option value="Nevşehir">Nevşehir</option>
+                      <option value="Niğde">Niğde</option>
+                      <option value="Ordu">Ordu</option>
+                      <option value="Osmaniye">Osmaniye</option>
+                      <option value="Rize">Rize</option>
+                      <option value="Sakarya">Sakarya</option>
+                      <option value="Samsun">Samsun</option>
+                      <option value="Siirt">Siirt</option>
+                      <option value="Sinop">Sinop</option>
+                      <option value="Sivas">Sivas</option>
+                      <option value="Tekirdağ">Tekirdağ</option>
+                      <option value="Tokat">Tokat</option>
+                      <option value="Trabzon">Trabzon</option>
+                      <option value="Tunceli">Tunceli</option>
+                      <option value="Uşak">Uşak</option>
+                      <option value="Van">Van</option>
+                      <option value="Yalova">Yalova</option>
+                      <option value="Yozgat">Yozgat</option>
+                      <option value="Zonguldak">Zonguldak</option>
+                      <option value="Çanakkale">Çanakkale</option>
+                      <option value="Çankırı">Çankırı</option>
+                      <option value="Çorum">Çorum</option>
+                      <option value="İstanbul">İstanbul</option>
+                      <option value="İzmir">İzmir</option>
+                      <option value="Şanlıurfa">Şanlıurfa</option>
+                      <option value="Şırnak">Şırnak</option>
+                    </select>
+                    <select
+                      disabled
+                      class="w-full bg-[#1a2c20] p-3 rounded-[15px] outline-none font-bold text-xs lg:text-base border border-white/5 appearance-none shadow-inner"
+                      required
+                    >
+                      <option value="">İLÇE</option>
+                    </select>
+                  </div>
+                </div>
+                <input
+                  placeholder="KÖY / MAHALLE / MEVKİ"
+                  class="w-full bg-[#1a2c20] p-4 lg:p-6 rounded-[20px] outline-none font-bold text-base lg:text-lg border border-white/5 shadow-inner"
+                  value=""
+                />
+                <div class="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/10">
+                  <input type="checkbox" id="kvkk" class="size-5 accent-green-500 shrink-0 cursor-pointer" />
+                  <label for="kvkk" class="text-[10px] lg:text-[12px] text-gray-400 font-bold uppercase leading-tight cursor-pointer">
+                    KVKK Onaylıyorum.
+                  </label>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full py-5 lg:py-8 bg-green-500 text-black rounded-[25px] font-black text-xl lg:text-3xl uppercase italic shadow-xl active:scale-95 transition-all"
+                >
+                  Giriş Yap →
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div class="hidden lg:block h-24 shrink-0">
+        <footer class="bg-deep-green text-white pt-20 pb-10">
+          <div class="mx-auto flex max-w-[1280px] flex-col px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+              <div class="flex flex-col gap-6">
+                <div class="flex items-center gap-3">
+                  <div class="flex size-8 items-center justify-center rounded bg-primary text-deep-green">
+                    <span class="material-symbols-outlined text-xl">eco</span>
+                  </div>
+                  <h2 class="text-xl font-bold tracking-tight">TerraVera</h2>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                  TerraVera, modern bilim ve geleneksel çiftçilik deneyimini birleştirerek, dünya nüfusunu besleyen üreticiler için güvenilir bitki koruma çözümleri sunar.
+                </p>
+                <div class="flex gap-4">
+                  <a class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-deep-green transition-all text-white" href="#"><span class="font-bold text-sm">f</span></a>
+                  <a class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-deep-green transition-all text-white" href="#"><span class="font-bold text-sm">in</span></a>
+                  <a class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-deep-green transition-all text-white" href="#"><span class="font-bold text-sm">x</span></a>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <h3 class="text-base font-bold text-white mb-2">Hızlı Erişim</h3>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/hakkimizda">Hakkımızda</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/ar-ge">Ar-Ge</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/surdurulebilirlik">Sürdürülebilirlik</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/herbisitler">Ürünlerimiz</a>
+                <a href="#" class="text-gray-400 hover:text-primary text-sm transition-colors">Teknik Destek</a>
+                <a href="#" class="text-gray-400 hover:text-primary text-sm transition-colors">Bayi Ağı</a>
+                <a href="/iletisim" class="text-gray-400 hover:text-primary text-sm transition-colors">İletişim</a>
+              </div>
+              <div class="flex flex-col gap-4">
+                <h3 class="text-base font-bold text-white mb-2">Ürün Grupları</h3>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/herbisitler">Herbisitler</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/fungisitler">Fungisitler</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/insektisitler">İnsektisitler</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/akarisitler">Akarisitler</a>
+                <a class="text-gray-400 hover:text-primary text-sm transition-colors" href="/urunler/adjuvantlar">Adjuvantlar</a>
+              </div>
+              <div class="flex flex-col gap-4">
+                <h3 class="text-base font-bold text-white mb-2">İletişim</h3>
+                <div class="flex items-start gap-3 text-gray-400 text-sm">
+                  <span class="material-symbols-outlined text-primary text-lg mt-0.5">location_on</span>
+                  <span>Organize Sanayi Bölgesi, 4. Cadde No:12<br />01000, Adana / Türkiye</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-400 text-sm">
+                  <span class="material-symbols-outlined text-primary text-lg">call</span>
+                  <span>+90 (322) 123 45 67</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-400 text-sm">
+                  <span class="material-symbols-outlined text-primary text-lg">mail</span>
+                  <span>info@terravera.com.tr</span>
+                </div>
+              </div>
+            </div>
+            <div class="h-px w-full bg-white/10 mb-8"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+              <p>© 2024 TerraVera Tarım Çözümleri A.Ş. Tüm hakları saklıdır.</p>
+              <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-white transition-colors">Kullanım Koşulları</a>
+                <a href="#" class="hover:text-white transition-colors">Gizlilik Politikası</a>
+                <a href="#" class="hover:text-white transition-colors">KVKK Aydınlatma Metni</a>
+              </div>
+            </div>
+            <div class="mt-4 text-[10px] text-gray-600 text-center md:text-left">
+              *Bu sitede yer alan ürün bilgileri genel bilgilendirme amaçlıdır. Ürünleri kullanmadan önce mutlaka etiketini ve prospektüsünü okuyunuz.
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

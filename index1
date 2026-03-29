@@ -1,0 +1,592 @@
+(function() {
+    var SITE = 'https://www.terraveragri.com';
+    var URUN_LISTE_URL = 'https://www.terraveragri.com/';
+    var TOTAL_STEPS = 5;
+
+    var phase = 'grup';
+    var soruIndex = 0;
+    var BUGDAY_INTRO = '';
+    var BUGDAY_SYMPTOMS = [];
+
+    var state = {
+      grup: null,
+      grupLabel: null,
+      bitkiId: null,
+      bitkiLabel: null,
+      bolge: null,
+      bolgeLabel: null,
+      renk: null,
+      bocek: null,
+      wheatSymptomId: null,
+      fotoMode: null
+    };
+
+    /** teshis-data.json yüklenemezse kullanılır (aynı içerik dosyada tutulur) */
+    var INLINE_TESHIS_DATA = {
+      bugday: {
+        intro: "Buğday tarlanızda şu an ne tür bir değişiklik gözlemliyorsunuz? Lütfen en uygun seçeneği işaretleyin:",
+        symptoms: [
+          { id: "sari_pas", optionLabel: "Yapraklar üzerinde sarı veya turuncu renkli, parmakla dokunulduğunda ele bulaşan tozlu püstüller (çizgiler) var.", pestName: "SARI PAS (Puccinia striiformis)", summary: "Tarlanızda Sarı Pas (Kınacık) hastalığı mevcut. Serin ve nemli havalarda hızla yayılır. Müdahale edilmezse daneler cılız kalır ve büyük verim kaybı yaşanır.", confirmImage: "images/teshis/bugday-sari-pas-onay.jpg", confirmImageAlt: "Sarı pas belirtisi örneği", products: [{ title: "ÜRÜN ADI 1", url: URUN_LISTE_URL }, { title: "ÜRÜN ADI 2", url: URUN_LISTE_URL }], productNote: "" },
+          { id: "septorya", optionLabel: "Yaprakların üzerinde etrafı sarı hale ile çevrili, ortası siyah noktalı oval kahverengi lekeler var.", pestName: "SEPTORYA YAPRAK LEKESİ", summary: "Alt yapraklardan başlayarak yukarı doğru ilerleyen bu hastalık, bitkinin fotosentez kapasitesini düşürür. Yağışlı havalar yayılımı hızlandırır.", confirmImage: "images/teshis/bugday-septorya-onay.jpg", confirmImageAlt: "Septorya örneği", products: [{ title: "ÜRÜN ADI 3", url: URUN_LISTE_URL }, { title: "ÜRÜN ADI 4", url: URUN_LISTE_URL }], productNote: "" },
+          { id: "kulleme", optionLabel: "Sapa yakın yapraklarda un serpilmiş gibi beyaz, pamuksu tabakalar oluşmuş.", pestName: "KÜLLEME (Erysiphe graminis)", summary: "Sık ekim ve aşırı azotlu gübreleme sonucu görülen beyaz küf tabakasıdır. Bitkinin kardeşlenmesini engeller.", confirmImage: "images/teshis/bugday-kulleme-onay.jpg", confirmImageAlt: "Külleme örneği", products: [{ title: "ÜRÜN ADI 5", url: URUN_LISTE_URL }], productNote: "" },
+          { id: "surme", optionLabel: "Buğday taneleri siyah bir toz yığınına dönüşmüş, koçan gibi görünen başaklar simsiyah duruyor.", pestName: "SÜRME / RASTIK", summary: "Tohum kaynaklı bir hastalıktır. Daneler yerine siyah spor kitleleri oluşur. Hasat edilen ürünün kalitesini tamamen bozar.", confirmImage: "images/teshis/bugday-surme-onay.jpg", confirmImageAlt: "Sürme örneği", products: [], productNote: "Önemli: Bir sonraki ekim için mutlaka sertifikalı ve ilaçlı tohum kullanın." },
+          { id: "sune", optionLabel: "Süt olum döneminde başaklarda beslenen, kalkan şeklinde kokulu böcekler var; daneler cılız ve lekeli.", pestName: "SÜNE (Eurygaster spp.)", summary: "Buğdayın en büyük düşmanıdır. Taneyi emerek un kalitesini yok eder. Ekonomik zarar eşiğine ulaşıldığında mutlaka ilaçlama yapılmalıdır.", confirmImage: "images/teshis/bugday-sune-onay.jpg", confirmImageAlt: "Süne örneği", products: [{ title: "ÜRÜN ADI 6", url: URUN_LISTE_URL }], productNote: "" },
+          { id: "kok_curuklugu", optionLabel: "Bitki boyu kısa kaldı, kök boğazında kahverengi-siyah renk değişimi ve sapta çürümeler var.", pestName: "KÖK VE KÖK BOĞAZI ÇÜRÜKLÜĞÜ", summary: "Toprak kökenli mantarların neden olduğu bir hastalıktır. Bitkilerde akbaşak (erken kuruma) oluşumuna yol açar.", confirmImage: "images/teshis/bugday-kok-curuklugu-onay.jpg", confirmImageAlt: "Kök çürüklüğü örneği", products: [{ title: "ÜRÜN ADI 7", url: URUN_LISTE_URL }], productNote: "" }
+        ]
+      }
+    };
+
+    var BOLGE_SECENEKLERI = [
+      { id: 'yapraklar', label: 'Yapraklar' },
+      { id: 'dallar', label: 'Dallar' },
+      { id: 'govde', label: 'Gövde' },
+      { id: 'meyve', label: 'Meyve' }
+    ];
+
+    var BITKI_GRUPLARI = {
+      tarla: {
+        label: 'Tarla bitkileri',
+        image: 'images/teshis/grup-tarla.jpg',
+        imageAlt: 'Tarla bitkileri örneği',
+        bitkiler: [
+          { id: 'bugday', label: 'Buğday' },
+          { id: 'arpa', label: 'Arpa' },
+          { id: 'misir', label: 'Mısır' },
+          { id: 'aycicegi', label: 'Ayçiçeği' },
+          { id: 'pamuk', label: 'Pamuk' },
+          { id: 'sekerpancari', label: 'Şeker pancarı' },
+          { id: 'nohut', label: 'Nohut' },
+          { id: 'mercimek', label: 'Mercimek' },
+          { id: 'diger_tarla', label: 'Diğer (tarla)' }
+        ]
+      },
+      meyve: {
+        label: 'Meyve',
+        image: 'images/teshis/grup-meyve.jpg',
+        imageAlt: 'Meyve bahçesi örneği',
+        bitkiler: [
+          { id: 'elma', label: 'Elma' },
+          { id: 'armut', label: 'Armut' },
+          { id: 'kiraz', label: 'Kiraz' },
+          { id: 'narenciye', label: 'Narenciye' },
+          { id: 'uzum', label: 'Üzüm (bağ)' },
+          { id: 'zeytin', label: 'Zeytin' },
+          { id: 'findik', label: 'Fındık' },
+          { id: 'diger_meyve', label: 'Diğer (meyve)' }
+        ]
+      },
+      sebze: {
+        label: 'Sebze',
+        image: 'images/teshis/grup-sebze.jpg',
+        imageAlt: 'Sebze üretimi örneği',
+        bitkiler: [
+          { id: 'domates', label: 'Domates' },
+          { id: 'biber', label: 'Biber' },
+          { id: 'patlican', label: 'Patlıcan' },
+          { id: 'salatalik', label: 'Salatalık' },
+          { id: 'kabak', label: 'Kabak / hıyar grubu' },
+          { id: 'patates', label: 'Patates' },
+          { id: 'sogan', label: 'Soğan' },
+          { id: 'diger_sebze', label: 'Diğer (sebze)' }
+        ]
+      }
+    };
+
+    var diagnosticQuestions = [
+      {
+        id: 'renk',
+        hideImage: true,
+        text: 'Yapraklarda renk değişimi (sararma, kızarma, lekelenme) var mı?',
+        textByBolge: {
+          yapraklar: 'Yapraklarda renk değişimi (sararma, kızarma, lekelenme) var mı?',
+          dallar: 'Dallarda renk değişimi, kuruma, çatlak veya oğma (çıkıntı) belirtileri var mı?',
+          govde: 'Gövde kabuğunda renk bozukluğu, yara, çalışan veya salgı (reçine, gam vb.) var mı?',
+          meyve: 'Meyve kabuğu veya etinde leke, çürük, renk bozukluğu veya çatlama var mı?'
+        },
+        image: 'images/teshis/02-yaprak-renk-degisimi.jpg',
+        imageAlt: 'Belirti örneği',
+        options: [{ value: 'evet', text: 'Evet' }, { value: 'hayir', text: 'Hayır' }]
+      },
+      {
+        id: 'bocek',
+        hideImage: true,
+        text: 'Bitki üzerinde zararlı böcek veya hareketli canlı gördünüz mü?',
+        textByBolge: {
+          yapraklar: 'Yaprak veya sürgün üzerinde zararlı böcek veya hareketli canlı gördünüz mü?',
+          dallar: 'Dallarda zararlı, larva, tırtıl veya örümcek ağı gözlemi var mı?',
+          govde: 'Gövde veya kök boğazında böcek, delik, talaş/toz benzeri artık veya oğukta canlı var mı?',
+          meyve: 'Meyve üzerinde böcek, larva, delik veya sürme izi gördünüz mü?'
+        },
+        help: 'Tanı koydurmak için fotoğraf iletebilirsiniz.',
+        image: 'images/teshis/03-zararli-bocek.jpg',
+        imageAlt: 'Zararlı örneği',
+        options: [{ value: 'evet', text: 'Evet, görüldü' }, { value: 'hayir', text: 'Hayır, görmedim' }]
+      }
+    ];
+
+    var results = {
+      kirmiziOrumcekTarla: { pestName: 'Kırmızı örümcek / İki nokta akarı', summary: 'Bitki örtüsünde sarı-kahverengi lekeler, yaprak altında ince tel örümcek ağı ve hareketli küçük akarlar sık görülür.', products: [{ title: 'Bitki koruma ürünleri (akar)', url: URUN_LISTE_URL }] },
+      yaprakBitiSebze: { pestName: 'Yaprak biti (afit) ve emici zararlılar', summary: 'Tomurcuk ve sürgün uçlarında küçük yeşil/siyah böcek sürüleri, yaprakta kıvrılma tipiktir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      mantarTarla: { pestName: 'Yaprak lekelenmesi / pas ve benzeri mantari hastalıklar', summary: 'Tarla bitkisinde yaprakta pas lekeleri; nemli havada yayılım hızlanır.', products: [{ title: 'Fungisitler', url: URUN_LISTE_URL }], confirmImage: '', confirmImageAlt: '' },
+      mantarSebze: { pestName: 'Mildiyö, alternarya veya benzeri yaprak küfüleri', summary: 'Sebzede yaprakta lekeler ve sporlanma görülebilir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      mantarMeyve: { pestName: 'Külleme, karalek veya benzeri meyve ağacı mantar hastalıkları', summary: 'Yaprak ve meyvede lekeler ve küf; koruyucu program gerekir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      karisikMeyve: { pestName: 'Meyve ağacında zararlı + mantari belirti', summary: 'Bütünsel mücadele planı gerekir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }, { title: 'Tohumlar', url: SITE + '/' }] },
+      sadeceBocekGenel: { pestName: 'Yoğun zararlı baskısı', summary: 'Canlı zararlı yoğunluğu gözlenmiştir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      genel: { pestName: 'Net profil eşleşmedi', summary: 'Fotografik kayıt ve uzman değerlendirmesi önerilir.', products: [{ title: 'Bitki koruma', url: URUN_LISTE_URL }, { title: 'İletişim', url: SITE + '/' }] },
+      govdeBocek: { pestName: 'Gövde ve kök boğazı zararlıları', summary: 'Gövdede delik, talaş veya reçine akıntısı sık görülür.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      govdeMantar: { pestName: 'Gövde çürüklüğü / kanser', summary: 'Kabukta oyuk ve çatlaklar mantar veya bakteriyel kökenli olabilir.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      genelGovde: { pestName: 'Gövde belirtileri — muayene önerilir', summary: 'Net lekelenme veya zararlı izi belirtilmedi.', products: [{ title: 'Bitki koruma', url: URUN_LISTE_URL }] },
+      dalBocek: { pestName: 'Dal zararlıları', summary: 'Dallarda tüneller veya canlı zararlı.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      dalMantar: { pestName: 'Dal oğması / şeffaf ben', summary: 'Dallarda kuruma ve oğmalar.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      genelDal: { pestName: 'Dal belirtileri — net profil yok', summary: 'Budama yarası veya fiziksel hasar da olabilir.', products: [{ title: 'Bitki koruma', url: URUN_LISTE_URL }] },
+      meyveZararlisi: { pestName: 'Meyve zararlıları', summary: 'Meyve üzerinde delik veya sürme.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      meyveHastalik: { pestName: 'Meyve yüzeyi hastalıkları', summary: 'Kabukta leke ve çürük.', products: [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }] },
+      genelMeyveBolge: { pestName: 'Meyve belirtileri — ek gözlem', summary: 'Fizyolojik çatlama da mümkün.', products: [{ title: 'Bitki koruma', url: URUN_LISTE_URL }] }
+    };
+
+    function analyze(s) {
+      var g = s.grup; var renk = s.renk; var bocek = s.bocek; var bolge = s.bolge;
+      if (bolge === 'yapraklar') {
+        if (g === 'tarla' && renk === 'evet' && bocek === 'evet') return 'kirmiziOrumcekTarla';
+        if (g === 'sebze' && renk === 'evet' && bocek === 'evet') return 'yaprakBitiSebze';
+        if (g === 'tarla' && renk === 'evet' && bocek === 'hayir') return 'mantarTarla';
+        if (g === 'sebze' && renk === 'evet' && bocek === 'hayir') return 'mantarSebze';
+        if (g === 'meyve' && renk === 'evet' && bocek === 'hayir') return 'mantarMeyve';
+        if (g === 'meyve' && renk === 'evet' && bocek === 'evet') return 'karisikMeyve';
+        if (renk === 'hayir' && bocek === 'evet') return 'sadeceBocekGenel';
+        return 'genel';
+      }
+      if (bolge === 'govde') {
+        if (bocek === 'evet') return 'govdeBocek';
+        if (renk === 'evet' && bocek === 'hayir') return 'govdeMantar';
+        return 'genelGovde';
+      }
+      if (bolge === 'dallar') {
+        if (bocek === 'evet') return 'dalBocek';
+        if (renk === 'evet') return 'dalMantar';
+        return 'genelDal';
+      }
+      if (bolge === 'meyve') {
+        if (bocek === 'evet') return 'meyveZararlisi';
+        if (renk === 'evet') return 'meyveHastalik';
+        return 'genelMeyveBolge';
+      }
+      return 'genel';
+    }
+
+    function applyTeshisData(data) {
+      var b = data && data.bugday;
+      if (!b || !b.symptoms || !b.symptoms.length) return;
+      BUGDAY_INTRO = b.intro || INLINE_TESHIS_DATA.bugday.intro;
+      BUGDAY_SYMPTOMS = b.symptoms;
+      for (var i = 0; i < BUGDAY_SYMPTOMS.length; i++) {
+        var p = BUGDAY_SYMPTOMS[i].products;
+        if (p) {
+          for (var j = 0; j < p.length; j++) {
+            if (!p[j].url) p[j].url = URUN_LISTE_URL;
+          }
+        }
+      }
+    }
+
+    function isBugdayFlow() {
+      return state.grup === 'tarla' && state.bitkiId === 'bugday';
+    }
+
+    function bugdaySymptomById(id) {
+      for (var i = 0; i < BUGDAY_SYMPTOMS.length; i++) {
+        if (BUGDAY_SYMPTOMS[i].id === id) return BUGDAY_SYMPTOMS[i];
+      }
+      return null;
+    }
+
+    var container = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function stepCaption() {
+      if (phase === 'grup') return 'Adım 1 / ' + TOTAL_STEPS;
+      if (phase === 'bitki') return 'Adım 2 / ' + TOTAL_STEPS;
+      if (phase === 'bolge') return 'Adım 3 / ' + TOTAL_STEPS;
+      if (phase === 'bugdayDetay' || phase === 'soru') return 'Adım 4 / ' + TOTAL_STEPS;
+      if (phase === 'fotoOnay') return 'Adım 5 / ' + TOTAL_STEPS;
+      return '';
+    }
+
+    function contextLine() {
+      var parts = [];
+      if (state.bitkiLabel) parts.push('Bitki: <strong>' + escapeHtml(state.bitkiLabel) + '</strong> (' + escapeHtml(state.grupLabel || '') + ')');
+      if (state.bolgeLabel) parts.push('Sorunlu bölge: <strong>' + escapeHtml(state.bolgeLabel) + '</strong>');
+      if (!parts.length) return '';
+      return '<p class="teshis-context">' + parts.join(' · ') + '</p>';
+    }
+
+    function questionPrompt(q) {
+      if (q.textByBolge && state.bolge && q.textByBolge[state.bolge]) return q.textByBolge[state.bolge];
+      return q.text;
+    }
+
+    function resetStateFull() {
+      phase = 'grup';
+      soruIndex = 0;
+      state = { grup: null, grupLabel: null, bitkiId: null, bitkiLabel: null, bolge: null, bolgeLabel: null, renk: null, bocek: null, wheatSymptomId: null, fotoMode: null };
+    }
+
+    function renderGrup() {
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>';
+      html += '<p class="teshis-lead">Hangi bitki grubunda sorun yaşıyorsunuz?</p><form id="teshis-form">';
+      Object.keys(BITKI_GRUPLARI).forEach(function(key) {
+        var g = BITKI_GRUPLARI[key];
+        html += '<div class="teshis-option"><input type="radio" name="answer" id="grup-' + key + '" value="' + escapeHtml(key) + '">';
+        html += '<label for="grup-' + key + '">' + escapeHtml(g.label) + '</label></div>';
+      });
+      html += '<button type="submit" class="teshis-button">Devam</button></form></div>';
+      container.innerHTML = html;
+      bindForm(function(val) {
+        state.grup = val;
+        state.grupLabel = BITKI_GRUPLARI[val].label;
+        phase = 'bitki';
+        render();
+      });
+    }
+
+    function renderBitki() {
+      var grup = BITKI_GRUPLARI[state.grup];
+      if (!grup) { phase = 'grup'; render(); return; }
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>';
+      html += '<p class="teshis-lead">Sorunlu alanda hangi bitki var? <span class="teshis-muted">(' + escapeHtml(grup.label) + ')</span></p>';
+      html += '<form id="teshis-form">';
+      grup.bitkiler.forEach(function(b) {
+        html += '<div class="teshis-option"><input type="radio" name="answer" id="bitki-' + b.id + '" value="' + escapeHtml(b.id) + '" data-label="' + escapeHtml(b.label) + '">';
+        html += '<label for="bitki-' + b.id + '">' + escapeHtml(b.label) + '</label></div>';
+      });
+      html += '<div class="teshis-actions"><button type="button" class="teshis-button teshis-button-secondary" id="teshis-geri-grup">Geri</button>';
+      html += '<button type="submit" class="teshis-button">Devam</button></div></form></div>';
+      container.innerHTML = html;
+      document.getElementById('teshis-geri-grup').onclick = function() {
+        phase = 'grup'; state.grup = null; state.grupLabel = null; render();
+      };
+      document.getElementById('teshis-form').onsubmit = function(e) {
+        e.preventDefault();
+        var sel = document.querySelector('#teshis-form input[name="answer"]:checked');
+        if (!sel) { alert('Lütfen bir bitki seçin.'); return; }
+        state.bitkiId = sel.value;
+        state.bitkiLabel = sel.getAttribute('data-label') || sel.value;
+        phase = 'bolge';
+        render();
+      };
+    }
+
+    function renderBolge() {
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>' + contextLine();
+      html += '<p class="teshis-lead">Sorunu bitkinin hangi bölgesinde görüyorsunuz?</p><form id="teshis-form">';
+      BOLGE_SECENEKLERI.forEach(function(b) {
+        html += '<div class="teshis-option"><input type="radio" name="answer" id="bolge-' + b.id + '" value="' + escapeHtml(b.id) + '" data-label="' + escapeHtml(b.label) + '">';
+        html += '<label for="bolge-' + b.id + '">' + escapeHtml(b.label) + '</label></div>';
+      });
+      html += '<div class="teshis-actions"><button type="button" class="teshis-button teshis-button-secondary" id="teshis-geri-bitki">Geri</button>';
+      html += '<button type="submit" class="teshis-button">Devam</button></div></form></div>';
+      container.innerHTML = html;
+      document.getElementById('teshis-geri-bitki').onclick = function() {
+        phase = 'bitki'; state.bolge = null; state.bolgeLabel = null; render();
+      };
+      document.getElementById('teshis-form').onsubmit = function(e) {
+        e.preventDefault();
+        var sel = document.querySelector('#teshis-form input[name="answer"]:checked');
+        if (!sel) { alert('Lütfen bir bölge seçin.'); return; }
+        state.bolge = sel.value;
+        state.bolgeLabel = sel.getAttribute('data-label') || sel.value;
+        state.renk = null; state.bocek = null; state.wheatSymptomId = null;
+        if (isBugdayFlow()) {
+          phase = 'bugdayDetay';
+        } else {
+          phase = 'soru';
+          soruIndex = 0;
+        }
+        render();
+      };
+    }
+
+    function renderBugdayDetay() {
+      if (!BUGDAY_SYMPTOMS.length) {
+        phase = 'soru'; soruIndex = 0; render(); return;
+      }
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>' + contextLine();
+      html += '<p class="teshis-lead">' + escapeHtml(BUGDAY_INTRO) + '</p>';
+      html += '<form id="teshis-form">';
+      BUGDAY_SYMPTOMS.forEach(function(s, index) {
+        var inputId = 'sym-' + s.id;
+        html += '<div class="teshis-option teshis-option-long"><input type="radio" name="answer" id="' + inputId + '" value="' + escapeHtml(s.id) + '">';
+        html += '<label for="' + inputId + '">' + escapeHtml(s.optionLabel) + '</label></div>';
+      });
+      html += '<div class="teshis-actions"><button type="button" class="teshis-button teshis-button-secondary" id="teshis-geri-bolge">Geri</button>';
+      html += '<button type="submit" class="teshis-button">Devam — görsel onay</button></div></form></div>';
+      container.innerHTML = html;
+      document.getElementById('teshis-geri-bolge').onclick = function() {
+        phase = 'bolge'; state.wheatSymptomId = null; render();
+      };
+      document.getElementById('teshis-form').onsubmit = function(e) {
+        e.preventDefault();
+        var sel = document.querySelector('#teshis-form input[name="answer"]:checked');
+        if (!sel) { alert('Lütfen en uygun seçeneği işaretleyin.'); return; }
+        state.wheatSymptomId = sel.value;
+        state.fotoMode = 'wheat';
+        phase = 'fotoOnay';
+        render();
+      };
+    }
+
+    function renderFotoOnay() {
+      var rec = null;
+      var promptText = 'Gözlemlediğiniz belirti aşağıdaki örnekle uyumlu mu? Evet derseniz çözüm önerilerine geçebilirsiniz.';
+      if (state.fotoMode === 'wheat' && state.wheatSymptomId) {
+        rec = bugdaySymptomById(state.wheatSymptomId);
+      } else {
+        var key = analyze(state);
+        var r = results[key] || results.genel;
+        rec = {
+          pestName: r.pestName,
+          summary: r.summary,
+          products: r.products || [],
+          productNote: '',
+          confirmImage: r.confirmImage || '',
+          confirmImageAlt: r.confirmImageAlt || 'Örnek görüntü'
+        };
+        promptText = 'Önerilen teşhis ile tarlanızdaki / bahçenizdeki tablo uyumlu mu? Evet derseniz ürün bağlantıları açılır.';
+      }
+      if (!rec) { showResultPanel(results.genel, true); return; }
+
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>' + contextLine();
+      html += '<p class="teshis-question">' + escapeHtml(promptText) + '</p>';
+      if (rec.confirmImage) {
+        html += '<figure class="teshis-figure"><img class="teshis-step-img" src="' + escapeHtml(rec.confirmImage) + '" alt="' + escapeHtml(rec.confirmImageAlt || '') + '" loading="lazy" width="640" height="360"></figure>';
+      }
+      html += '<form id="teshis-foto-form"><div class="teshis-actions">';
+      html += '<button type="button" class="teshis-button teshis-button-secondary" id="teshis-foto-geri">Geri</button>';
+      html += '<button type="button" class="teshis-button teshis-button-secondary" id="teshis-foto-hayir">Hayır, uymuyor</button>';
+      html += '<button type="submit" class="teshis-button">Evet — çözümlere geç</button></div></form></div>';
+      container.innerHTML = html;
+
+      document.getElementById('teshis-foto-geri').onclick = function() {
+        if (state.fotoMode === 'wheat') {
+          phase = 'bugdayDetay';
+          state.wheatSymptomId = null;
+          state.fotoMode = null;
+        } else {
+          phase = 'soru';
+          soruIndex = diagnosticQuestions.length - 1;
+          var lastId = diagnosticQuestions[soruIndex].id;
+          state[lastId] = null;
+          state.fotoMode = null;
+        }
+        render();
+      };
+      document.getElementById('teshis-foto-hayir').onclick = function() {
+        container.innerHTML = '<div class="teshis-box"><h3>Devam</h3><p>Teşhis örtüşmüyorsa farklı bir belirti seçebilir veya uzman desteği alabilirsiniz.</p>';
+        container.innerHTML += '<button type="button" class="teshis-button" id="teshis-yeniden">Baştan başla</button></div>';
+        document.getElementById('teshis-yeniden').onclick = function() { resetStateFull(); render(); };
+      };
+      document.getElementById('teshis-foto-form').onsubmit = function(e) {
+        e.preventDefault();
+        if (state.fotoMode === 'wheat' && rec) {
+          showResultPanel(rec, true);
+        } else {
+          var k = analyze(state);
+          showResultPanel(results[k] || results.genel, true);
+        }
+      };
+    }
+
+    function showResultPanel(result, useConfirm) {
+      var products = result.products && result.products.length ? result.products : (result.productNote ? [] : [{ title: 'Bitki koruma ürünleri', url: URUN_LISTE_URL }]);
+      var html = '<div class="teshis-box"><h3>Teşhis ve çözüm</h3>' + contextLine();
+      html += '<h4 class="teshis-pest-name">' + escapeHtml(result.pestName) + '</h4>';
+      html += '<p class="teshis-one-line">' + escapeHtml(result.summary) + '</p>';
+      if (result.productNote) {
+        html += '<p class="teshis-product-note">' + escapeHtml(result.productNote) + '</p>';
+      }
+      if (products.length) {
+        html += '<h4 class="teshis-products-title">Çözüm önerileri (site bağlantıları)</h4><ul class="teshis-product-list">';
+        products.forEach(function(p, i) {
+          html += '<li><a class="teshis-product-link teshis-link-locked" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(p.title) + '</a></li>';
+        });
+        html += '</ul>';
+      }
+      html += '<p class="teshis-disclaimer">Bilgilendirme amaçlıdır; etiket ve uzman görüşü esastır.</p>';
+      if (useConfirm && products.length) {
+        html += '<div class="teshis-confirm"><label class="teshis-confirm-label"><input type="checkbox" id="teshis-onay">';
+        html += ' Bağlantıları <strong>kendi sorumluluğumda</strong> açmayı kabul ediyorum.</label></div>';
+      }
+      html += '<button type="button" class="teshis-button teshis-button-secondary" id="teshis-bastan">Baştan başla</button></div>';
+      container.innerHTML = html;
+      document.getElementById('teshis-bastan').onclick = function() { resetStateFull(); render(); };
+      if (useConfirm && products.length) {
+        var chk = document.getElementById('teshis-onay');
+        var links = container.querySelectorAll('.teshis-product-link');
+        function sync() {
+          var ok = chk && chk.checked;
+          links.forEach(function(a) {
+            if (ok) { a.classList.remove('teshis-link-locked'); a.removeAttribute('aria-disabled'); }
+            else { a.classList.add('teshis-link-locked'); a.setAttribute('aria-disabled', 'true'); }
+          });
+        }
+        links.forEach(function(a) {
+          a.onclick = function(ev) {
+            if (!chk || !chk.checked) { ev.preventDefault(); alert('Lütfen onay kutusunu işaretleyin.'); }
+          };
+        });
+        chk.onchange = sync;
+        sync();
+      }
+    }
+
+    function renderSoru(q) {
+      var html = '<div class="teshis-box"><h3>' + stepCaption() + '</h3>' + contextLine();
+      if (q.image && !q.hideImage) {
+        html += '<figure class="teshis-figure"><img class="teshis-step-img" src="' + escapeHtml(q.image) + '" alt="' + escapeHtml(q.imageAlt || '') + '" loading="lazy"></figure>';
+      }
+      html += '<p class="teshis-question">' + escapeHtml(questionPrompt(q)) + '</p>';
+      if (q.help) html += '<p class="teshis-help">' + escapeHtml(q.help) + '</p>';
+      html += '<form id="teshis-form">';
+      q.options.forEach(function(opt, index) {
+        var inputId = 'opt-' + q.id + '-' + index;
+        html += '<div class="teshis-option"><input type="radio" name="answer" id="' + inputId + '" value="' + escapeHtml(opt.value) + '">';
+        html += '<label for="' + inputId + '">' + escapeHtml(opt.text) + '</label></div>';
+      });
+      html += '<div class="teshis-actions"><button type="button" class="teshis-button teshis-button-secondary" id="teshis-geri-soru">Geri</button>';
+      html += '<button type="submit" class="teshis-button">Devam</button></div></form></div>';
+      container.innerHTML = html;
+      document.getElementById('teshis-geri-soru').onclick = function() {
+        if (soruIndex === 0) {
+          phase = 'bolge'; state.bolge = null; state.bolgeLabel = null; state.renk = null; state.bocek = null;
+        } else {
+          soruIndex--;
+          var prev = diagnosticQuestions[soruIndex];
+          if (prev && state[prev.id] !== undefined) state[prev.id] = null;
+        }
+        render();
+      };
+      document.getElementById('teshis-form').onsubmit = function(e) {
+        e.preventDefault();
+        var sel = document.querySelector('#teshis-form input[name="answer"]:checked');
+        if (!sel) { alert('Lütfen bir seçenek işaretleyin.'); return; }
+        state[q.id] = sel.value;
+        soruIndex++;
+        if (soruIndex >= diagnosticQuestions.length) {
+          state.fotoMode = 'generic';
+          phase = 'fotoOnay';
+        }
+        render();
+      };
+    }
+
+    function bindForm(onValid) {
+      document.getElementById('teshis-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var sel = document.querySelector('#teshis-form input[name="answer"]:checked');
+        if (!sel) { alert('Lütfen seçim yapın.'); return; }
+        onValid(sel.value);
+      });
+    }
+
+    function render() {
+      if (phase === 'grup') renderGrup();
+      else if (phase === 'bitki') renderBitki();
+      else if (phase === 'bolge') renderBolge();
+      else if (phase === 'bugdayDetay') renderBugdayDetay();
+      else if (phase === 'soru') {
+        if (soruIndex >= diagnosticQuestions.length) {
+          state.fotoMode = 'generic';
+          phase = 'fotoOnay';
+          renderFotoOnay();
+        } else renderSoru(diagnosticQuestions[soruIndex]);
+      }
+      else if (phase === 'fotoOnay') renderFotoOnay();
+    }
+
+    function boot() {
+      applyTeshisData(INLINE_TESHIS_DATA);
+      render();
+
+      var jsonUrl = (window.teshisCfg && typeof window.teshisCfg.jsonUrl === 'string' && window.teshisCfg.jsonUrl)
+        ? window.teshisCfg.jsonUrl
+        : ((typeof TESHIS_JSON_URL === 'string' && TESHIS_JSON_URL) ? TESHIS_JSON_URL : 'teshis-data.json');
+      var fetchTimer = setTimeout(function() {
+        fetchTimer = null;
+        render();
+      }, 5000);
+
+      fetch(jsonUrl)
+        .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function(data) { applyTeshisData(data); })
+        .catch(function() {})
+        .then(function() {
+          if (fetchTimer) clearTimeout(fetchTimer);
+          render();
+        });
+    }
+
+    function initTeshis() {
+      try {
+      container = document.getElementById('teshis-sihirbazi');
+      if (!container) {
+        console.warn('Teşhis sihirbazı: #teshis-sihirbazi bulunamadı. Sayfaya şunu ekleyin: <div id="teshis-sihirbazi" class="teshis-wrapper"></div>');
+        return;
+      }
+      if (!document.getElementById('teshis-sihirbazi-styles')) {
+        var style = document.createElement('style');
+        style.id = 'teshis-sihirbazi-styles';
+        style.textContent = [
+      '.teshis-site-meta { max-width: 650px; margin: 16px auto 0; font-size: 0.9rem; }',
+      '.teshis-site-meta a { color: #1c7c54; }',
+      '.teshis-wrapper { max-width: 650px; margin: 20px auto; font-family: inherit; }',
+      '.teshis-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #f9f9f9; }',
+      '.teshis-lead { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }',
+      '.teshis-muted { font-weight: 400; color: #555; font-size: 0.95rem; }',
+      '.teshis-context { font-size: 0.95rem; color: #444; margin-bottom: 16px; }',
+      '.teshis-figure { margin: 0 0 16px; }',
+      '.teshis-step-img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 6px; display: block; background: #eee; }',
+      '.teshis-question { font-size: 1.05rem; margin-bottom: 14px; }',
+      '.teshis-help { font-size: 0.9rem; color: #555; margin-bottom: 10px; }',
+      '.teshis-option { margin-bottom: 10px; }',
+      '.teshis-option-long label { display: block; margin-left: 6px; cursor: pointer; line-height: 1.45; }',
+      '.teshis-option label { margin-left: 6px; cursor: pointer; }',
+      '.teshis-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }',
+      '.teshis-actions .teshis-button { margin-top: 0; }',
+      '.teshis-button { margin-top: 15px; background-color: #1c7c54; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }',
+      '.teshis-button:hover { background-color: #155a3d; }',
+      '.teshis-button-secondary { background-color: #5a6c5d; }',
+      '.teshis-button-secondary:hover { background-color: #3d4a40; }',
+      '.teshis-pest-name { font-size: 1.2rem; margin: 12px 0 8px; color: #153; }',
+      '.teshis-one-line { font-size: 1.02rem; line-height: 1.5; margin-bottom: 16px; }',
+      '.teshis-product-note { font-size: 0.98rem; padding: 12px; background: #fff8e6; border-radius: 6px; border: 1px solid #e6d9a8; margin-bottom: 16px; }',
+      '.teshis-products-title { font-size: 1rem; margin-bottom: 10px; }',
+      '.teshis-product-list { margin: 0 0 16px; padding-left: 1.2rem; }',
+      '.teshis-product-list li { margin-bottom: 8px; }',
+      '.teshis-product-link { color: #1c7c54; font-weight: 600; }',
+      '.teshis-product-link.teshis-link-locked { opacity: 0.45; cursor: not-allowed; }',
+      '.teshis-disclaimer { font-size: 0.85rem; color: #555; margin-top: 12px; }',
+      '.teshis-confirm { margin: 16px 0 8px; }',
+      '.teshis-confirm-label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; cursor: pointer; }',
+      '.teshis-confirm-label input { margin-top: 4px; flex-shrink: 0; }'
+    ].join('\n');
+        document.head.appendChild(style);
+      }
+      boot();
+      } catch (err) {
+        console.error('Teşhis sihirbazı hatası:', err);
+        var el = document.getElementById('teshis-sihirbazi');
+        if (el) {
+          el.innerHTML = '<div class="teshis-box" style="border:2px solid #c00;padding:1rem"><strong>Teşhis yüklenemedi.</strong> Konsolu kontrol edin (F12). WordPress kullanıyorsanız sayfaya tüm HTML dosyasını değil, yalnızca bu sayfadaki &lt;div id=&quot;teshis-sihirbazi&quot;&gt; ve hemen altındaki &lt;script&gt; bloğunu yapıştırın; &lt;!DOCTYPE&gt; ve &lt;html&gt; satırlarını eklemeyin.</div>';
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTeshis);
+    } else {
+      initTeshis();
+    }
+  })();
